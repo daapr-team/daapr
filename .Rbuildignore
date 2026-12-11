@@ -12,3 +12,4 @@
 ^renv\.lock$
 ^renv$
 ^scratch$
+^\.claude$

@@ -7,6 +7,14 @@
   working directory.
 * `dp_deploy()` now records the git remote of `project_path`, not of the
   working directory.
+* `dp_push()` now errors when the push fails, instead of printing hints and
+  returning `TRUE`. It also checks that the remote branch matches the local
+  commit after pushing, so a push the server refuses (for example because of a
+  file over GitHub's size limit) is reported instead of passing silently.
+* `dp_push()` gains a `proxy` argument, passed through to `git2r::push()`. Use
+  `proxy = TRUE` if pushes time out behind a proxy.
+* `dp_pull()` now errors when the pull fails, instead of printing alerts and
+  returning `TRUE`.
 
 # daapr 1.0.0
 
