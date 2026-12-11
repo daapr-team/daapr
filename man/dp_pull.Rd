@@ -11,7 +11,7 @@ dp_pull(project_path = ".")
 are resolved against the current working directory.}
 }
 \value{
-TRUE
+\code{TRUE} when the pull succeeds. Errors if the pull fails.
 }
 \description{
 This command pulls the data product from a remote repo

@@ -13,6 +13,8 @@
   file over GitHub's size limit) is reported instead of passing silently.
 * `dp_push()` gains a `proxy` argument, passed through to `git2r::push()`. Use
   `proxy = TRUE` if pushes time out behind a proxy.
+* `dp_pull()` now errors when the pull fails, instead of printing alerts and
+  returning `TRUE`.
 
 # daapr 1.0.0
 
