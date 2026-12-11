@@ -7,7 +7,8 @@
 dp_push(
   project_path = ".",
   remote_alias = character(0),
-  remote_url = character(0)
+  remote_url = character(0),
+  proxy = NULL
 )
 }
 \arguments{
@@ -19,9 +20,16 @@ remote alias has been configured (e.g. legacy).}
 
 \item{remote_url}{use only to overwrite default URL, or if no default remote
 URL has been configured (e.g. legacy).}
+
+\item{proxy}{Proxy settings passed to \code{\link[git2r:push]{git2r::push()}}. \code{NULL} (the
+default) uses no proxy, \code{TRUE} auto-detects the proxy from the git
+configuration, and a string gives the proxy URL. Set \code{proxy = TRUE} if
+pushes time out behind a corporate proxy.}
 }
 \value{
-TRUE
+\code{TRUE} when the push succeeds. Errors if the push fails
+or if the remote does not end up at the local commit (for example when the
+server refuses the push).
 }
 \description{
 This command pushes the data product to the remote
@@ -29,5 +37,6 @@ This command pushes the data product to the remote
 \examples{
 \dontrun{
 dp_push(project_path = ".")
+dp_push(project_path = ".", proxy = TRUE)
 }
 }
