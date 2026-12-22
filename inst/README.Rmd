@@ -24,7 +24,7 @@ dp_activate()
 Set `GITHUB_PAT` as environment variable for `r params$github_repo_url`
 
 ```{r set_env, eval=FALSE}
-Sys.setenv("GITHUB_PAT" = "<GIHTUB_PAT for the remote url>")
+Sys.setenv("GITHUB_PAT" = "<GITHUB_PAT for the remote url>")
 ```
 
 

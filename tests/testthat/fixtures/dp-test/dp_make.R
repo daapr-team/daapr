@@ -4,7 +4,7 @@
 #'
 #' Pre-requisite set up
 #' 1- project set up with dp_init
-#' 2- input files syncd
+#' 2- input files synced
 #' 3- Remote creds and params in environment: Ex.
 #' Sys.setenv("AWS_KEY" = keyring::key_get(service = "AWS_KEY",
 #'                               username = "myusername",
