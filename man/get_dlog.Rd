@@ -11,6 +11,6 @@ dlog
 }
 \description{
 Reads and format daap_log.yml pasting values in key:value
-pairs at depth 2 with delimitter " > "
+pairs at depth 2 with delimiter " > "
 }
 \keyword{internal}

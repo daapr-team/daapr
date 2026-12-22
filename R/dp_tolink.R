@@ -27,14 +27,14 @@ dp_tolink <- function(dp_name, dp_version) {
         if (length(board_params) > 0 & length(creds) == 0) {
           warning(cli::format_warning(glue::glue(
             "creds is empty! board_params is",
-            " ignored. will attemp to use",
+            " ignored. will attempt to use",
             " config"
           )))
         }
         if (length(board_params) == 0 & length(creds) > 0) {
           warning(cli::format_warning(glue::glue(
             "board_params is empty! creds is",
-            " ignored. will attemp to use",
+            " ignored. will attempt to use",
             " config"
           )))
         }

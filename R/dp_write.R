@@ -9,7 +9,7 @@ dp_write <- function(data_object, type = "rds", project_path = ".") {
   project_path <- project_path_resolve(project_path)
   if (!is_valid_dp_repository(path = project_path)) {
     stop(glue::glue(
-      "Not a dp repsitory. ",
+      "Not a dp repository. ",
       "Run `dp_repository_check(\"{project_path}\")` ",
       "for details"
     ))

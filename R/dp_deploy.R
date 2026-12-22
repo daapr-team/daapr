@@ -53,7 +53,7 @@ object_read <- function(project_path, type) {
   )
 }
 
-# #' @title Reas qs object
+# #' @title Read qs object
 # #' @description Read in qs object
 # #' @noRd
 # read_qs <- function(path) {

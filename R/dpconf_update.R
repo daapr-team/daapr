@@ -32,7 +32,7 @@ dpconf_update <- function(project_path = ".",
                           ...) {
   project_path <- project_path_resolve(project_path)
   if (!is_valid_dp_repository(path = project_path)) {
-    message("Invalid, incomplete or incosistent dp repository:")
+    message("Invalid, incomplete or inconsistent dp repository:")
     ck <- dp_repository_check(path = project_path)
     ck_formatted <- sapply(names(ck), function(ck_i) {
       if (ck[[ck_i]]) {

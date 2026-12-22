@@ -12,7 +12,7 @@ dpcode_add <- function(project_path = ".", use_targets = T) {
 
   if (!is_valid_dp_repository(path = project_path)) {
     stop(cli::format_error(glue::glue(
-      "Not a dp repsitory. Run ",
+      "Not a dp repository. Run ",
       "`dp_repository_check(\"{project_path}\")`",
       " for details"
     )))
