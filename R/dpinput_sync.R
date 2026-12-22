@@ -87,7 +87,7 @@ init_board <- function(conf) {
   UseMethod(generic = "init_board", object = conf)
 }
 
-#' @keywords internal
+#' @export
 init_board.s3_board <- function(conf) {
   aws_creds <- conf$creds
   if (aws_creds$key == "" || aws_creds$secret == "") {
@@ -114,7 +114,7 @@ init_board.s3_board <- function(conf) {
   )
 }
 
-#' @keywords internal
+#' @export
 init_board.labkey_board <- function(conf) {
   # define board and pin dp to LabKey
   labkey_creds <- conf$creds
@@ -132,7 +132,7 @@ init_board.labkey_board <- function(conf) {
   )
 }
 
-#' @keywords internal
+#' @export
 init_board.local_board <- function(conf) {
   pins::board_folder(
     path = file.path(conf$board_params$folder, "dpinput"),

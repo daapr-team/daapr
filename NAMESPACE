@@ -3,6 +3,12 @@
 S3method(dp_connect,labkey_board)
 S3method(dp_connect,local_board)
 S3method(dp_connect,s3_board)
+S3method(dp_deployCore,labkey_board)
+S3method(dp_deployCore,local_board)
+S3method(dp_deployCore,s3_board)
+S3method(init_board,labkey_board)
+S3method(init_board,local_board)
+S3method(init_board,s3_board)
 export(":=")
 export(.data)
 export(as_label)
@@ -50,11 +56,15 @@ import(rlang)
 importFrom(dplyr,.data)
 importFrom(glue,glue)
 importFrom(lifecycle,deprecated)
-importFrom(lubridate,as_datetime)
-importFrom(lubridate,with_tz)
-importFrom(rlang,":=")
-importFrom(rlang,.data)
-importFrom(rlang,as_label)
-importFrom(rlang,as_name)
-importFrom(rlang,enquo)
-importFrom(rlang,enquos)
+importFrom(lubridate,
+  as_datetime,
+  with_tz
+)
+importFrom(rlang,
+  ":=",
+  .data,
+  as_label,
+  as_name,
+  enquo,
+  enquos
+)
