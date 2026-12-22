@@ -107,13 +107,13 @@ test_that("everything works end to end", {
   fixture_global1_hash <- unname(tools::md5sum(file.path(tmp_dirs$dev_fixtures_daap_dir, "R/global.R")))
   expect_equal(temp_daap_global1_hash, fixture_global1_hash)
   temp_daap_journal_hash <- unname(tools::md5sum(file.path(tmp_dirs$temp_dp_project_dir, "dp_journal.Rmd")))
-  inst_journal_hash <- unname(tools::md5sum(system.file("dp_journal_targets.Rmd", package="daapr")))
+  inst_journal_hash <- unname(tools::md5sum(system.file("dp_journal.Rmd", package="daapr")))
   fixture_journal_hash <- unname(tools::md5sum(file.path(tmp_dirs$dev_fixtures_daap_dir, "dp_journal.Rmd")))
   expect_equal(temp_daap_journal_hash, inst_journal_hash)
   # TODO: use this comparison to the fixture later, once we finish combined daapr release 1
   # expect_equal(temp_daap_journal_hash, fixture_journal_hash)
   temp_daap_dpmake_hash <- unname(tools::md5sum(file.path(tmp_dirs$temp_dp_project_dir, "dp_make.R")))
-  inst_dpmake_hash <- unname(tools::md5sum(system.file("_targets.R", package="daapr")))
+  inst_dpmake_hash <- unname(tools::md5sum(system.file("dp_make.R", package="daapr")))
   expect_equal(temp_daap_dpmake_hash, inst_dpmake_hash)
   # renv.lock updated with new deps
   lock_contents_2 <- renv::lockfile_read(file=file.path(tmp_dirs$temp_dp_project_dir, "renv.lock"))

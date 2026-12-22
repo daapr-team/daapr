@@ -1,4 +1,4 @@
-#' =============================================================================
+#'==============================================================================
 #' This is the main task manager assembling data by calling tasks as functions
 #' within R sub-directory
 #'
@@ -16,7 +16,7 @@
 #'                               username = "myusername",
 #'                               keyring = "mykeyringname"))
 #' 4- renv is to be restored: Ex. renv::restore()
-#' =============================================================================
+#'==============================================================================
 
 options(stringsAsFactors = F)
 R.utils::sourceDirectory("R", modifiedOnly = F)
@@ -27,27 +27,30 @@ conflict_prefer("filter", "dplyr")
 conflict_prefer("mutate", "dplyr")
 conflict_prefer("arrange", "dplyr")
 
-daap_plan <- drake_plan(
+list(
 
   # Initial Set up
-  data_files_read = target(
-    command = dpinput_read(),
-    trigger = trigger(change = file.info("./.daap/daap_input.yaml")$mtime)
+  tar_target(
+    name = data_files_read,
+    command =  dpinput_read(),
+    cue = tar_cue(mode = "always", command = TRUE, depend = TRUE)
   ),
 
   # Derive datatopic1
-  # datatopic1 = derive_datatopic1(clin = data_files_read, config = config),
+  # tar_target(derived_datatopic1, derive_datatopic1(data_files_read = data_files_read, config = config)),
 
   # Structure data object
-  data_object =
-    dp_structure(data_files_read, config,
-      output = list(),
-      metadata = list()
-    ),
+  tar_target(
+    name = data_object,
+    command =  dp_structure(data_files_read, config,
+      output = list(derived_datatopic1 = derived_datatopic1
+      ),
+      metadata = list())
+  ),
 
   # Structure output and add metadata
-  data_is_written =
-    dp_write(data_object = data_object)
+  tar_target(
+    name = data_is_written,
+    command = dp_write(data_object = data_object)
+  )
 )
-
-make(daap_plan, lock_envir = FALSE)

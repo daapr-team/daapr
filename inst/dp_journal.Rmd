@@ -142,7 +142,6 @@ clin$trtdur <- synced_map$trtdur
 clin$vits <- synced_map$vits
 data_def <- synced_map$spec
 input_d <- list(clin = clin, data_def = data_def)
-
 ```
 
 ## `dp_input` ->  metadata 
@@ -153,7 +152,7 @@ dpinput_write(input_d = input_d)
 ```
 
 
-# Editing and running `dp_make.R`
+# Editing `dp_make.R` and building the data product
 
 **Goal:** Implement the derivations of features needed per user story
 
@@ -162,7 +161,7 @@ dpinput_write(input_d = input_d)
 Here, for this first build, no feature was added. It only contains the input.  
 
 ```{r dp_make}
-source("./dp_make.R")
+targets::tar_make(script = "./dp_make.R")
 ```
 
 ## Visualizing the build (optional)
@@ -171,7 +170,7 @@ Below dp_make steps and dependencies are visualized
 
 ```{r dpmake_vis, results= TRUE}
 renv::install(packages = "visNetwork")
-drake::vis_drake_graph(daap_plan)
+targets::tar_visnetwork(script = "./dp_make.R")
 ```
 
 # Committing, pushing to GitHub for build
