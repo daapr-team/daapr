@@ -20,14 +20,14 @@ Any standard flat tabular data format can be added to the `input_files` when add
 data. This includes .csv, .tsv, .xlsx, .rds, and .sas7bdat files. Data can also be provided
 in zipped format, as `dpinput_map` will unzip your files for you. 
 
-## Should I use targets or drake with `dpcode_add()`?
+## Can I use drake with `dpcode_add()`?
 
-To structure and build data product object, daapr uses 
-[targets](https://books.ropensci.org/targets/) by default, 
-though it also supports [drake](https://github.com/ropensci/drake). We recommend using targets
-as drake is now superceded. 
+No. To structure and build the data product object, daapr uses
+[targets](https://books.ropensci.org/targets/). Support for
+[drake](https://github.com/ropensci/drake), which is superseded by targets, has
+been removed, and the `use_targets` argument of `dpcode_add()` is deprecated.
 
-If you have an existing project that uses drake and you'd like to switch
-to using targets, you can use `dpcode_add()` to get the relevant `targets` template
-files, but you will have to delete or rename your existing `dp_make.R` and `dp_journal.Rmd` 
-files first. 
+If you have an existing project that uses drake, you can switch to targets by
+deleting or renaming your existing `dp_make.R` and `dp_journal.Rmd` files, then
+running `dpcode_add()` to get the `targets` template files. Then move the steps
+of your `drake_plan()` into `tar_target()` calls in the new `dp_make.R`.
