@@ -1,10 +1,27 @@
 #' @title Adds script templates
-#' @description Adds dp_make.R and dp_journal.Rmd to the dp project repo
+#' @description Adds the `targets` pipeline `dp_make.R`, the development
+#'   journal `dp_journal.Rmd`, and `R/global.R` to the dp project repo, installs
+#'   `targets`, and commits the files.
 #' @inheritParams project_path_resolve
-#' @param use_targets T/F when TRUE, uses targets instead of drake (recommended)
+#' @param use_targets Deprecated. drake is no longer supported, and the
+#'   templates always use targets.
 #' @return repo
 #' @export
-dpcode_add <- function(project_path = ".", use_targets = T) {
+dpcode_add <- function(project_path = ".", use_targets = deprecated()) {
+  if (lifecycle::is_present(use_targets)) {
+    lifecycle::deprecate_warn(
+      when = "1.1.0",
+      what = "dpcode_add(use_targets)",
+      details = "drake is no longer supported; the templates always use targets."
+    )
+    if (isFALSE(use_targets)) {
+      stop(cli::format_error(c(
+        "The drake templates have been removed.",
+        "i" = "Use the targets templates by omitting `use_targets`."
+      )))
+    }
+  }
+
   project_path <- project_path_resolve(project_path)
   if (!fs::dir_exists(project_path)) {
     stop("project_path does not exist")
@@ -12,7 +29,7 @@ dpcode_add <- function(project_path = ".", use_targets = T) {
 
   if (!is_valid_dp_repository(path = project_path)) {
     stop(cli::format_error(glue::glue(
-      "Not a dp repsitory. Run ",
+      "Not a dp repository. Run ",
       "`dp_repository_check(\"{project_path}\")`",
       " for details"
     )))
@@ -22,61 +39,20 @@ dpcode_add <- function(project_path = ".", use_targets = T) {
     fs::dir_create(fs::path(project_path, "R"))
   }
 
-  if (!use_targets) {
-    fs::file_copy(
-      path = system.file("dp_make.R", package = "daapr"),
-      new_path = project_path
-    )
-
-    fs::file_copy(
-      path = system.file("global_drake.R", package = "daapr"),
-      new_path = fs::path(project_path, "R")
-    )
-    fs::file_delete(path = fs::path(project_path, "R", "global.R"))
-    fs::file_move(
-      path = fs::path(project_path, "R", "global_drake.R"),
-      new_path = fs::path(project_path, "R", "global.R")
-    )
-    renv::install(packages = "drake", prompt = FALSE)
-
-    # drake specific journal
-    flname_dpjournal <- flname_xos_get(fl = "dp_journal.Rmd")
-    fs::file_copy(
-      path = system.file(flname_dpjournal, package = "daapr"),
-      new_path = project_path
-    )
-  } else {
-    fs::file_copy(
-      path = system.file("_targets.R", package = "daapr"),
-      new_path = project_path
-    )
-    fs::file_move(
-      path = fs::path(project_path, "_targets.R"),
-      new_path = fs::path(project_path, "dp_make.R")
-    )
-
-    # targets specific journal (renamed)
-    flname_dpjournal <- flname_xos_get(fl = "dp_journal_targets.Rmd")
-    fs::file_copy(
-      path = system.file(flname_dpjournal, package = "daapr"),
-      new_path = project_path
-    )
-    fs::file_move(
-      path = fs::path(project_path, "dp_journal_targets.Rmd"),
-      new_path = fs::path(project_path, "dp_journal.Rmd")
-    )
-
-    fs::file_copy(
-      path = system.file("global_targets.R", package = "daapr"),
-      new_path = fs::path(project_path, "R")
-    )
-    fs::file_delete(path = fs::path(project_path, "R", "global.R"))
-    fs::file_move(
-      path = fs::path(project_path, "R", "global_targets.R"),
-      new_path = fs::path(project_path, "R", "global.R")
-    )
-    renv::install(packages = c("targets"), prompt = FALSE)
-  }
+  fs::file_copy(
+    path = system.file("dp_make.R", package = "daapr"),
+    new_path = fs::path(project_path, "dp_make.R")
+  )
+  fs::file_copy(
+    path = system.file("dp_journal.Rmd", package = "daapr"),
+    new_path = fs::path(project_path, "dp_journal.Rmd")
+  )
+  fs::file_copy(
+    path = system.file("global_targets.R", package = "daapr"),
+    new_path = fs::path(project_path, "R", "global.R"),
+    overwrite = TRUE
+  )
+  renv::install(packages = c("targets"), prompt = FALSE)
 
   # snapshot with pkgs in global
   renv::snapshot(prompt = FALSE) # TODO: look into  explicitly adding pkgs

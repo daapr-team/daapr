@@ -254,7 +254,7 @@ dpinputnames_simplify <- function(x, make_unique = FALSE) {
   }
 
   if (any(dups <- duplicated(simplified_inputnames))) {
-    stop(paste("simplified names", paste0(which(dups), collapse = ", "), "are dupclicate which are not allowed"))
+    stop(paste("simplified names", paste0(which(dups), collapse = ", "), "are duplicated which are not allowed"))
   }
 
   return(simplified_inputnames)
@@ -494,7 +494,7 @@ dpboardlog_update <- function(conf, git_info, dlog = NULL,
         .data$git_sha == git_info$git_sha)
     if (nrow(tmp) == 0) {
       stop(cli::format_error(glue::glue(
-        "The provided compbination of dp_name ",
+        "The provided combination of dp_name ",
         "{dp_name}, dp_version {dp_version}, ",
         "and git_sha {git_info$git_sha} is not",
         " in dpboard-log. Verify the values ", "
@@ -604,7 +604,7 @@ project_path_resolve <- function(project_path = ".") {
 
 #' @title Get dlog
 #' @description Reads and format daap_log.yml pasting values in key:value
-#' pairs at depth 2 with delimitter " > "
+#' pairs at depth 2 with delimiter " > "
 #' @return dlog
 #' @keywords internal
 get_dlog <- function(project_path) {

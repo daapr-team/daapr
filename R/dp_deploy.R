@@ -53,7 +53,7 @@ object_read <- function(project_path, type) {
   )
 }
 
-# #' @title Reas qs object
+# #' @title Read qs object
 # #' @description Read in qs object
 # #' @noRd
 # read_qs <- function(path) {
@@ -75,7 +75,7 @@ dp_deployCore <- function(conf, project_path, d, dlog, git_info, type, ...) {
   UseMethod("dp_deployCore", object = conf)
 }
 
-#' @keywords internal
+#' @export
 dp_deployCore.s3_board <- function(conf, project_path, d, dlog, git_info, type,
                                    verbose = FALSE, ...) {
   if (verbose) {
@@ -122,7 +122,7 @@ dp_deployCore.s3_board <- function(conf, project_path, d, dlog, git_info, type,
   return(TRUE)
 }
 
-#' @keywords internal
+#' @export
 dp_deployCore.labkey_board <- function(conf, project_path, d, dlog, git_info, type,
                                        verbose = FALSE, ...) {
   if (verbose) {
@@ -159,7 +159,7 @@ dp_deployCore.labkey_board <- function(conf, project_path, d, dlog, git_info, ty
 }
 
 
-#' @keywords internal
+#' @export
 dp_deployCore.local_board <- function(conf, project_path, d, dlog, git_info, type,
                                       verbose = FALSE, ...) {
   if (verbose) {

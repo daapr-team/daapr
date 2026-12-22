@@ -24,11 +24,11 @@ library(daapr)
 <!-- **Workflow NOTE:** This dev journal, while not a required step in building a data product, can help document steps in building each data product and assist with traceability and collaboration and such is recommended -->
 
 
-# Pre-requisite configuraion and setup
+# Pre-requisite configuration and setup
 
 <!-- **Workflow NOTE:** In this step we set up all the credentials and requirements for being able to connect to remote locations be it GitHub or the remote for dp deployment  -->
 
-## Validte project set up (optional)
+## Validate project set up (optional)
 
 **Goal:** Ensure, we are in a properly set up `daap` project
 
@@ -38,7 +38,7 @@ is_valid_dp_repository()
 
 ## Remote data platform credentials
 
-**Goal:** provide remote data platform credentials as anticipated and set up by `cred_set_*` in `dp_init`.
+**Goal:** provide remote data platform credentials as anticipated and set up by `creds_set_*` in `dp_init`.
 
 ```{r remote_data_repo_cred_setup, eval= FALSE}
 Sys.setenv("AWS_KEY" = aws.signature::locate_credentials(profile = "my_aws_profile_name")$key)
@@ -48,7 +48,7 @@ Sys.setenv("AWS_SECRET" = aws.signature::locate_credentials(profile = "my_aws_pr
 
 ## Remote package repo credentials (as needed)
 
-<!-- **Workflow NOTE**: GITHUB_PAT is your `Personal Access Token` to private GitHub repo where where package dependencies may need to be pulled from. This variable is recognized by both renv and remotes packages.To get your PAT for the repo go to GitHub > Settings > Developer Settings > Personal access tokens. This may not be necessary if the repo is not private  -->
+<!-- **Workflow NOTE**: GITHUB_PAT is your `Personal Access Token` to private GitHub repo where package dependencies may need to be pulled from. This variable is recognized by both renv and remotes packages. To get your PAT for the repo go to GitHub > Settings > Developer Settings > Personal access tokens. This may not be necessary if the repo is not private  -->
 
 <!-- **Workflow NOTE**: pkg keyring is not required but it is helpful as a convenient and secure way of dealing with credentials. You can use other alternatives, as long as you avoid direct coding of credentials as `dp_push` could cause exposure-->
 
@@ -69,7 +69,7 @@ Sys.setenv(GITHUB_PAT = keyring::key_get(service = "GITHUB_PAT"))
 
 We get all configuration needed to interact with remote. 
 
-<!-- **Workflow NOTE:** `dpconf_get` relies on creds value be available as env variable otherwise while config file pulled would lack proper credentials needed to access remote! Set the env variable prior to calling `dpconfig_get`. Note, the name of this env variable should match `creds_set_dried` set when `dp_init was called` -->
+<!-- **Workflow NOTE:** `dpconf_get` relies on creds value be available as env variable otherwise while config file pulled would lack proper credentials needed to access remote! Set the env variable prior to calling `dpconf_get`. Note, the name of this env variable should match `creds_set_dried` set when `dp_init` was called -->
 
 
 ```{r dpconf_get}
@@ -109,8 +109,8 @@ input_map <- dpinput_map()
 ```{r input_map_eval, results= TRUE}
 renv::install("DT")
 # Reverse sync status by id as needed
-# input_map <- dpinput_syncflag_reset(input_map = input_map, input_id = c("dataset_id_to_be_reset1","dataset_id_to_rest2")
-# Optionally clean input_map prunning not-to-be-synced and simplify list names and associated metadata
+# input_map <- dpinput_syncflag_reset(input_map = input_map, input_id = c("dataset_id_to_be_reset1","dataset_id_to_reset2"))
+# Optionally clean input_map pruning not-to-be-synced and simplify list names and associated metadata
 # input_map <- inputmap_clean(input_map = input_map)
 print(DT::datatable(input_map$input_manifest))
 ```
@@ -187,7 +187,7 @@ Committed the dp with just input data.
 dp_commit(commit_description = "First dp build: only input data")
 ```
 
-<!-- **Workflow NOTE:** This step requires a remote git repo (i.e. a repo on either GitHub). If a new project, you'll need to create this repo prior to completing `dp_push` -->
+<!-- **Workflow NOTE:** This step requires a remote git repo (i.e. a repo on GitHub). If a new project, you'll need to create this repo prior to completing `dp_push` -->
 
 Pushed dp to remote git repository 
 
@@ -195,5 +195,5 @@ Pushed dp to remote git repository
 dp_push()
 ```
 
-<!-- **RMarkdown NOTE:** When ready to render as html the following can execute the following -->
+<!-- **RMarkdown NOTE:** When ready to render as html, run the following -->
 <!-- rmarkdown::render(input = "./dp_journal.Rmd", params = list(dp_name = gsub("_","-",glue::glue("{config$project_name}_{config$branch_name}")) )) -->

@@ -23,6 +23,7 @@ Useful links:
 
 Authors:
 \itemize{
+  \item Clara Amorosi \email{camorosi42@gmail.com} (\href{https://orcid.org/0000-0002-0730-2576}{ORCID})
   \item Afshin Mashadi-Hossein (\href{https://orcid.org/0000-0002-2337-2195}{ORCID})
   \item Yue Jiang
 }

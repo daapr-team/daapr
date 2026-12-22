@@ -15,6 +15,9 @@
   `proxy = TRUE` if pushes time out behind a proxy.
 * `dp_pull()` now errors when the pull fails, instead of printing alerts and
   returning `TRUE`.
+* drake support has been removed. `dpcode_add()` always adds the targets
+  templates, and its `use_targets` argument is deprecated: `use_targets = FALSE`
+  is now an error. `use_derive_fn()` always prints targets code.
 
 # daapr 1.0.0
 

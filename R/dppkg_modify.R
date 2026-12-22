@@ -133,7 +133,7 @@ dppkg_modify <- function(project_path = ".",
 
   if (verbose) {
     if (pkg_name %in% renv_manifest_pkgs) {
-      cli::cli_alert_success("Updated recod for package {pkg_name} in renv.lock")
+      cli::cli_alert_success("Updated record for package {pkg_name} in renv.lock")
     } else {
       cli::cli_alert_success("Added package {pkg_name} to renv.lock")
     }

@@ -4,17 +4,20 @@
 \alias{dpcode_add}
 \title{Adds script templates}
 \usage{
-dpcode_add(project_path = ".", use_targets = T)
+dpcode_add(project_path = ".", use_targets = deprecated())
 }
 \arguments{
 \item{project_path}{Path to the data product project folder. Relative paths
 are resolved against the current working directory.}
 
-\item{use_targets}{T/F when TRUE, uses targets instead of drake (recommended)}
+\item{use_targets}{Deprecated. drake is no longer supported, and the
+templates always use targets.}
 }
 \value{
 repo
 }
 \description{
-Adds dp_make.R and dp_journal.Rmd to the dp project repo
+Adds the \code{targets} pipeline \code{dp_make.R}, the development
+journal \code{dp_journal.Rmd}, and \code{R/global.R} to the dp project repo, installs
+\code{targets}, and commits the files.
 }

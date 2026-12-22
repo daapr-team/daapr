@@ -52,7 +52,7 @@ creds_set_aws <- function(profile_name = character(0), key = character(0),
     if (!profile_name %in% valid_profile_names) {
       stop(cli::format_error(glue::glue(
         "{profile_name} is not a valid ",
-        "crudential name. Valid names are ",
+        "credential name. Valid names are ",
         "{paste(valid_profile_names,collapse = \"\\n \")}"
       )))
     }

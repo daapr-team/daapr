@@ -188,7 +188,7 @@ deploy so the temp daap's active `renv` project is preserved across steps.
 | `dp_init()` file contents | `R/global.R` and `README.Rmd` match the installed `inst/` copies via MD5 hash |
 | Working directory | `getwd()` is restored to `starting_dir` after `dp_init()` |
 | renv project | Active renv project points to the temp daap (path normalised for macOS `/var` → `/private/var` symlink) |
-| `dpcode_add()` | `R/global.R` matches the fixture; `dp_journal.Rmd` matches `inst/dp_journal_targets.Rmd`; `dp_make.R` matches `inst/_targets.R` |
+| `dpcode_add()` | `R/global.R` matches the fixture; `dp_journal.Rmd` matches `inst/dp_journal.Rmd`; `dp_make.R` matches `inst/dp_make.R` |
 | `dpcode_add()` lockfile update | `renv.lock` no longer contains `drake` and does contain `targets` |
 | Input ingestion | `add_test_daap_inputs()` creates `.daap/daap_input.yaml` entries for `dm` and `rs_onco_imwg`, and the deployed input pins match the fixture |
 | `use_derive_fn()` | Functions created in `R/` and `R/<subdir>/` are available after evaluating the header of `dp_make.R`, and are cleaned up afterwards |
@@ -212,8 +212,8 @@ deploy so the temp daap's active `renv` project is preserved across steps.
 Regenerate the fixture (re-run `create_dp-test.R`) whenever a code change alters
 the **expected output** of a daap. Common cases:
 
-- Changes to files in `inst/` — `global.R`, `README.Rmd`, `_targets.R`,
-  `dp_journal_targets.Rmd`
+- Changes to files in `inst/` — `global.R`, `global_targets.R`, `README.Rmd`,
+  `dp_make.R`, `dp_journal.Rmd`
 - Changes to `dp_init()`, `dpcode_add()`, `dp_deploy()`, or any `dpinput_*()`
   function that affect output file contents or directory structure
 - Intentional changes to `daap_config.yaml` structure or defaults

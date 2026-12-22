@@ -51,28 +51,3 @@
       # Add to the `output` list in dp_structure():
       safety = safety
 
-# prints a drake dp_make.R snippet when dp_make.R uses drake
-
-    Code
-      cat(dp_make_snippet(".", "ae"), sep = "\n")
-    Output
-      # Add to drake_plan():
-      ae = derive_ae(data_files_read = data_files_read, config = config),
-      
-      # Add to the `output` list in dp_structure():
-      ae = ae
-
----
-
-    Code
-      cat(dp_make_snippet(".", "ae", "safety"), sep = "\n")
-    Output
-      # Add to drake_plan() (if a `safety` target already exists, add `ae = ae_safety` to its list instead):
-      ae_safety = derive_ae_safety(data_files_read = data_files_read, config = config),
-      safety = list(
-        ae = ae_safety
-      ),
-      
-      # Add to the `output` list in dp_structure():
-      safety = safety
-

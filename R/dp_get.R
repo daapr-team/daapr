@@ -67,7 +67,7 @@ dp_get <- function(board_object, data_name, version = NULL) {
       version <- pin_versions |>
         dplyr::filter(.data$hash == specified_version) |>
         dplyr::pull(version)
-      # Check in case we've manage to pin the same hash more than once
+      # Check in case we've managed to pin the same hash more than once
       if (length(version) > 1) {
         version <- version[length(version)]
         message(paste0(

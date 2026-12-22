@@ -82,7 +82,7 @@ dp_connect.s3_board <- function(board_params, creds, ...) {
     },
     error = function(cond) {
       cli::cli_alert_danger("Encountered error in dp_connect.")
-      cli::cli_alert_warning("Make sure crendentials passed are correct.")
+      cli::cli_alert_warning("Make sure credentials passed are correct.")
       cli::cli_alert_warning("Networking constraints (e.g. VPN) may be blocking communication.")
       cli::cli_alert_danger(cond)
     }
@@ -112,7 +112,7 @@ dp_connect.labkey_board <- function(board_params, creds, ...) {
     },
     error = function(cond) {
       cli::cli_alert_danger("Encountered error in dp_connect.")
-      cli::cli_alert_warning("Make sure crendentials passed are correct.")
+      cli::cli_alert_warning("Make sure credentials passed are correct.")
       cli::cli_alert_warning("Networking constraints (e.g. VPN) may be blocking communication.")
       cli::cli_alert_danger(cond)
     }
